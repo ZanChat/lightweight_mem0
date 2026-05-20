@@ -132,6 +132,8 @@ class OpenAILLM(LLMBase):
             
         if response_format:
             params["response_format"] = response_format
+        if self.config.extra_body:
+            params["extra_body"] = self.config.extra_body
         if tools:  # TODO: Remove tools if no issues found with new memory addition logic
             params["tools"] = tools
             params["tool_choice"] = tool_choice
